@@ -139,7 +139,70 @@ yarn start
 
 ## Past Issues (Fixed)
 
-[Issues with the Project](https://www.notion.so/Issues-with-the-Project-2a1db6cd52514099ab7b3acf329516a5) 
+# In Dapp
+
+Can’t fetch the price for XDC
+
+![XDC price error.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a93e408b-8144-4343-bd72-2e95018b6e6a/XDC_price_error.png)
+
+## In UI component library
+
+The following code returns a zero address "0x0000000000000000000000000000000000000000” instead of the ETHRegistrarController smart contract address. 
+
+```jsx
+let controllerAddress = await Resolver.interfaceImplementer(
+   namehash('xdc'),
+   permanentRegistrarInterfaceId
+  )
+```
+
+so we had to hardcode the ETHRegistrarController address as 
+
+```jsx
+let controllerAddress = "0xcdC6F27eF9481E5584f0BC41DC173203bC849e26";
+```
+
+The smart contract call in the function throws an error
+
+```jsx
+async getLegacyEntry(label) {
+    let legacyEntry
+    try {
+      const Registrar = this.legacyAuctionRegistrar
+      let deedOwner = '0x0'
+      const entry = await Registrar.entries(labelhash(label))
+      if (parseInt(entry[1], 16) !== 0) {
+        const deed = await this.getDeed(entry[1])
+        deedOwner = await deed.owner()
+      }
+      legacyEntry = {
+        deedOwner, // TODO: Display "Release" button if deedOwner is not 0x0
+        state: parseInt(entry[0]),
+        registrationDate: parseInt(entry[2]) * 1000,
+        revealDate: (parseInt(entry[2]) - 24 * 2 * 60 * 60) * 1000,
+        value: parseInt(entry[3]),
+        highestBid: parseInt(entry[4])
+      }
+    } catch (e) {
+      console.log("Legacy entry error", e)
+      legacyEntry = {
+        deedOwner: '0x0',
+        state: 0,
+        registrationDate: 0,
+        revealDate: 0,
+        value: 0,
+        highestBid: 0,
+        expiryTime: 0,
+        error: e.message
+      }
+    }
+    return legacyEntry
+  }
+```
+
+### Error
+
+![Legac error.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0fdf347c-8157-4be0-a709-d94f4f6156e9/Legac_error.png)
 
 ## Deployment
 
