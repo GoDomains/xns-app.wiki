@@ -139,13 +139,13 @@ yarn start
 
 ## Past Issues (Fixed)
 
-# In Dapp
+### In Dapp
 
 Can’t fetch the price for XDC
 
 ![XDC price error.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a93e408b-8144-4343-bd72-2e95018b6e6a/XDC_price_error.png)
 
-## In UI component library
+### In UI component library
 
 The following code returns a zero address "0x0000000000000000000000000000000000000000” instead of the ETHRegistrarController smart contract address. 
 
