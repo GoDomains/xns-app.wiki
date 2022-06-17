@@ -30,7 +30,7 @@ Top-level domains, like ‘.xdc’ and ‘.test’, are owned by smart contracts
 
 ## Architecture
 
-https://www.notion.so/yodaplus/Decentralized-DNS-XNS-618b5660652a45f49d671b3d9e1f73dd#8ca35c498dc44a4f9727a7f3a3fa1636
+![XNS Architecture.png](Decentralized%20DNS(XNS)%208ca35c498dc44a4f9727a7f3a3fa1636/XNS_Architecture.png)
 
 ---
 
